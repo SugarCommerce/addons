@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Addons;
 
+use SugarCommerce\Support\Site;
+
 /**
  * Lists of add-ons, registered while the request runs and kept nowhere.
  *
@@ -432,16 +434,8 @@ final class Addons {
 	 * @since 1.0.0
 	 */
 	private static function local( string $url ): string {
-		$url  = esc_url_raw( trim( $url ), [ 'http', 'https' ] );
-		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+		$url = esc_url_raw( trim( $url ), [ 'http', 'https' ] );
 
-		$own_hosts = [
-			wp_parse_url( home_url(), PHP_URL_HOST ),
-			wp_parse_url( content_url(), PHP_URL_HOST ),
-		];
-
-		$is_local = '' !== $host && in_array( $host, $own_hosts, true );
-
-		return $is_local ? $url : '';
+		return Site::is_own_url( $url ) || Site::same_host( $url, content_url() ) ? $url : '';
 	}
 }

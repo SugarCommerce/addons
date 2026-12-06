@@ -77,6 +77,8 @@ no name, or an unknown status.
 | `description` | One or two plain sentences. |
 | `icon` | An icon as `set:name` (`heroicons-outline:star`), a Dashicon (`star-filled` or `dashicons-star-filled`), or a picture on this site. Default `heroicons-outline:puzzle-piece`. See [Icons](#icons). |
 | `image` | A 16:9 picture on this site, across the top of the card instead of the icon. |
+
+A picture is on this site when its host is the site's or the content directory's (sugarcommerce/support's `Site::is_own_url()`: case and a leading `www.` aside); any other is left out, so the screen asks no other server for anything.
 | `status` | `available` (default) or `coming_soon`; `installed` and `active` are worked out, or can be given. |
 | `shown_status` | A status of your own for its badge, in place of the one worked out: `expired` for a licence that ran out. Its words are the screen's `statuses[ shown_status ]`, and the `badge` callable is given it; the button still follows the real status. |
 | `plugin` | Its plugin file, `folder/file.php`, to tell whether it is installed or active. |
@@ -159,6 +161,7 @@ default), a `data:image/svg+xml` URI or a URL.
 
 * PHP 8.3 or later
 * WordPress 7.1 or later
+* `sugarcommerce/support`, for whether a picture is on this site
 
 ## License
 

@@ -189,6 +189,23 @@ final class AddonsTest extends TestCase {
 	}
 
 	/**
+	 * A picture on the site is the site's however its host is written --
+	 * capitals, `www.` -- and one on a host that only mentions the site's
+	 * is not.
+	 */
+	public function test_a_picture_on_the_site_is_found_by_its_host(): void {
+		Addons::register( 'shop', 'capitals', [ 'name' => 'Capitals', 'image' => 'https://EXAMPLE.test/banner.png' ] );
+		Addons::register( 'shop', 'www', [ 'name' => 'Www', 'image' => 'https://www.example.test/banner.png' ] );
+		Addons::register( 'shop', 'lookalike', [ 'name' => 'Lookalike', 'image' => 'https://example.test.cdn.other/banner.png' ] );
+
+		$addons = Addons::all( 'shop' );
+
+		$this->assertSame( 'https://EXAMPLE.test/banner.png', $addons['capitals']['image'] );
+		$this->assertSame( 'https://www.example.test/banner.png', $addons['www']['image'] );
+		$this->assertSame( '', $addons['lookalike']['image'] );
+	}
+
+	/**
 	 * What is true on this site wins over what was registered, except that
 	 * something still coming stays coming.
 	 */
