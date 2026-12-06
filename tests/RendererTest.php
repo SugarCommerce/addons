@@ -194,6 +194,46 @@ final class RendererTest extends TestCase {
 	}
 
 	/**
+	 * A status of the caller's own goes on the badge, in its words, and
+	 * the badge is drawn as it; the button still follows the real status,
+	 * in the add-on's own words when it has them.
+	 */
+	public function test_a_shown_status_and_a_get_label(): void {
+		Addons::register( 'shop', 'pro', [ 'name' => 'Pro', 'url' => 'https://example.com/pro', 'shown_status' => 'Not Active!', 'get_label' => 'Get Pro', 'featured' => true ] );
+		Addons::register( 'shop', 'lapsed', [ 'name' => 'Lapsed', 'shown_status' => 'expired' ] );
+		Addons::register( 'shop', 'plain', [ 'name' => 'Plain', 'url' => 'https://example.com/plain' ] );
+
+		$addons = Addons::all( 'shop' );
+
+		$this->assertSame( 'notactive', $addons['pro']['shown_status'] );
+		$this->assertSame( 'available', $addons['pro']['status'] );
+		$this->assertSame( '', $addons['plain']['shown_status'] );
+
+		$html = Renderer::render(
+			$addons,
+			[
+				'labels' => [
+					'statuses' => [
+						'expired'   => 'Expired',
+						'notactive' => 'Not Active',
+					],
+				],
+				'badge'  => static fn( string $status, string $label ): string => '<b class="pill-' . $status . '">' . esc_html( $label ) . '</b>',
+			]
+		);
+
+		$this->assertStringContainsString( '<span class="addons-status is-notactive"><b class="pill-notactive">Not Active</b></span>', $html );
+		$this->assertStringContainsString( '<span class="addons-status is-expired"><b class="pill-expired">Expired</b></span>', $html );
+		$this->assertStringContainsString( '<b class="pill-available">Available</b>', $html );
+		$this->assertStringContainsString( 'class="addons-hero is-available"', $html );
+		$this->assertStringContainsString( 'target="_blank" rel="noopener noreferrer">Get Pro<span class="screen-reader-text"> Pro (opens', $html );
+		$this->assertStringContainsString( 'target="_blank" rel="noopener noreferrer">Get It<span class="screen-reader-text"> Plain (opens', $html );
+
+		// A status with no words of its own says the real one's.
+		$this->assertStringContainsString( '<span class="addons-status is-expired">Available</span>', Renderer::render( [ $addons['lapsed'] ] ) );
+	}
+
+	/**
 	 * The caller's `extra` is drawn in the card it is for, under the
 	 * features and above the foot, and in the band for the featured one;
 	 * an add-on it has nothing for gets no box at all.

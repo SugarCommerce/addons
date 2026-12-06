@@ -123,7 +123,7 @@ trait Cards {
 			esc_attr( $id ),
 			esc_html( (string) ( $addon['name'] ?? '' ) ),
 			'' !== (string) ( $addon['badge'] ?? '' ) ? '<span class="addons-flag">' . esc_html( (string) $addon['badge'] ) . '</span>' : '',
-			self::status( $status, $labels, $badge ),
+			self::status( $status, $labels, $badge, (string) ( $addon['shown_status'] ?? '' ) ),
 			'' !== (string) ( $addon['description'] ?? '' ) ? '<p class="addons-hero-about">' . esc_html( (string) $addon['description'] ) . '</p>' : '',
 			'' !== $note ? '<p class="addons-hero-about">' . esc_html( $note ) . '</p>' : '',
 			'' !== $features ? '<ul class="addons-hero-features">' . $features . '</ul>' : '',
@@ -197,7 +197,7 @@ trait Cards {
 			esc_attr( strtolower( wp_strip_all_tags( $name . ' ' . $about . ' ' . $category . ' ' . implode( ' ', self::features( $addon ) ) ) ) ),
 			$top,
 			$tile,
-			self::status( $status, $labels, $badge ),
+			self::status( $status, $labels, $badge, (string) ( $addon['shown_status'] ?? '' ) ),
 			esc_html( $name ),
 			'' !== (string) ( $addon['badge'] ?? '' ) ? ' <span class="addons-flag">' . esc_html( (string) $addon['badge'] ) . '</span>' : '',
 			'' !== $about ? '<p class="addons-card-about">' . esc_html( $about ) . '</p>' : '',
@@ -229,12 +229,21 @@ trait Cards {
 	 * @param array<string, mixed> $labels The words.
 	 * @param callable|null        $badge  Draws it, when the caller has a
 	 *                                     badge of its own.
+	 * @param string               $shown  A status of the caller's own to
+	 *                                     show in its place; '' for none.
 	 *
 	 * @return string Markup.
 	 * @since 1.0.0
 	 */
-	private static function status( string $status, array $labels, ?callable $badge ): string {
+	private static function status( string $status, array $labels, ?callable $badge, string $shown = '' ): string {
 		$label = (string) ( $labels['statuses'][ $status ] ?? $labels['statuses']['available'] );
+
+		// The caller's word for where it stands, when it has one: the
+		// badge says it, and is drawn as that status.
+		if ( '' !== $shown ) {
+			$label  = (string) ( $labels['statuses'][ $shown ] ?? $label );
+			$status = $shown;
+		}
 
 		return '<span class="addons-status is-' . esc_attr( sanitize_html_class( $status ) ) . '">'
 			. ( $badge ? (string) $badge( $status, $label ) : esc_html( $label ) )
@@ -273,7 +282,8 @@ trait Cards {
 		}
 
 		$get   = 'available' === $status;
-		$label = (string) ( $get ? $labels['get'] : $labels['learn'] );
+		$own   = (string) ( $addon['get_label'] ?? '' );
+		$label = (string) ( $get ? ( '' !== $own ? $own : $labels['get'] ) : $labels['learn'] );
 
 		// Somewhere else, so in a tab of its own, and said so to whoever
 		// cannot see that it is.

@@ -133,6 +133,15 @@ final class Addons {
 	 *                                 `coming_soon`. `installed` and `active`
 	 *                                 are worked out from `plugin` or
 	 *                                 `is_active`, and can be given outright.
+	 *     @type string   $shown_status A status of the caller's own for its
+	 *                                 badge, in place of the one worked out:
+	 *                                 `expired` for a licence that has run
+	 *                                 out, say. Lower-case letters, digits,
+	 *                                 dashes and underscores. Its words are
+	 *                                 the screen's `statuses[ shown_status ]`
+	 *                                 (else the real status's), and the
+	 *                                 badge callable is handed it. What the
+	 *                                 card offers still follows `status`.
 	 *     @type string   $plugin      Its plugin file, as WordPress names one:
 	 *                                 "folder/file.php".
 	 *     @type callable $is_active   Returns whether it is running here, for
@@ -142,6 +151,8 @@ final class Addons {
 	 *     @type string   $url         Where to learn more or buy it.
 	 *     @type string   $price_label A few words on what it costs, such as
 	 *                                 "Included in Pro".
+	 *     @type string   $get_label   What its "Get It" button says instead,
+	 *                                 such as "Get Pro".
 	 *     @type string   $badge       One or two words to flag it: "New".
 	 *     @type string[] $features    A short list of what it does.
 	 *     @type int      $priority    Lower is shown first. Default 10.
@@ -173,28 +184,30 @@ final class Addons {
 		$url = esc_url_raw( (string) ( $args['url'] ?? '' ), [ 'http', 'https' ] );
 
 		self::$addons[ $catalogue ][ $key ] = [
-			'id'          => $key,
-			'name'        => $name,
-			'description' => self::textarea( $args['description'] ?? '' ),
-			'icon'        => self::icon( (string) ( $args['icon'] ?? '' ) ),
+			'id'           => $key,
+			'name'         => $name,
+			'description'  => self::textarea( $args['description'] ?? '' ),
+			'icon'         => self::icon( (string) ( $args['icon'] ?? '' ) ),
 
 			// A picture across the top of its card, in place of the icon.
 			// On this site or not at all.
-			'image'       => self::local( (string) ( $args['image'] ?? $args['banner'] ?? '' ) ),
-			'status'      => $status,
-			'category'    => self::text( $args['category'] ?? '' ),
-			'url'         => $url,
-			'price_label' => self::text( $args['price_label'] ?? '' ),
-			'badge'       => self::text( $args['badge'] ?? '' ),
-			'features'    => array_values( array_filter( array_map( [ self::class, 'text' ], (array) ( $args['features'] ?? [] ) ) ) ),
-			'priority'    => (int) ( $args['priority'] ?? 10 ),
-			'featured'    => ! empty( $args['featured'] ),
+			'image'        => self::local( (string) ( $args['image'] ?? $args['banner'] ?? '' ) ),
+			'status'       => $status,
+			'shown_status' => sanitize_key( (string) ( $args['shown_status'] ?? '' ) ),
+			'category'     => self::text( $args['category'] ?? '' ),
+			'url'          => $url,
+			'price_label'  => self::text( $args['price_label'] ?? '' ),
+			'get_label'    => self::text( $args['get_label'] ?? '' ),
+			'badge'        => self::text( $args['badge'] ?? '' ),
+			'features'     => array_values( array_filter( array_map( [ self::class, 'text' ], (array) ( $args['features'] ?? [] ) ) ) ),
+			'priority'     => (int) ( $args['priority'] ?? 10 ),
+			'featured'     => ! empty( $args['featured'] ),
 
 			// How to tell whether this site has it: its plugin file, as
 			// WordPress names a plugin ("folder/file.php"), or anything
 			// that can be called for a yes or a no.
-			'plugin'      => ltrim( (string) ( $args['plugin'] ?? '' ), '/' ),
-			'is_active'   => is_callable( $args['is_active'] ?? null ) ? $args['is_active'] : null,
+			'plugin'       => ltrim( (string) ( $args['plugin'] ?? '' ), '/' ),
+			'is_active'    => is_callable( $args['is_active'] ?? null ) ? $args['is_active'] : null,
 		];
 
 		return true;

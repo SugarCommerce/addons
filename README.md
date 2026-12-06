@@ -78,11 +78,13 @@ no name, or an unknown status.
 | `icon` | An icon as `set:name` (`heroicons-outline:star`), a Dashicon (`star-filled` or `dashicons-star-filled`), or a picture on this site. Default `heroicons-outline:puzzle-piece`. See [Icons](#icons). |
 | `image` | A 16:9 picture on this site, across the top of the card instead of the icon. |
 | `status` | `available` (default) or `coming_soon`; `installed` and `active` are worked out, or can be given. |
+| `shown_status` | A status of your own for its badge, in place of the one worked out: `expired` for a licence that ran out. Its words are the screen's `statuses[ shown_status ]`, and the `badge` callable is given it; the button still follows the real status. |
 | `plugin` | Its plugin file, `folder/file.php`, to tell whether it is installed or active. |
 | `is_active` | A callable that says whether it is running, for an add-on that is not a plugin. |
 | `category` | The pill it is filtered under. |
 | `url` | Where to learn more or buy it; opens in a new tab. |
 | `price_label` | A few words on what it costs. |
+| `get_label` | What its "Get It" button says instead: "Get Pro". |
 | `badge` | One or two words to flag it: "New". |
 | `features` | A short list of what it does, drawn as ticks. |
 | `priority` | Lower comes first. Default 10, then by name. |
