@@ -141,6 +141,7 @@ final class Renderer {
 	 * @param array<string, mixed>                $args   As render().
 	 *
 	 * @return string Markup.
+	 * @since 1.0.0
 	 */
 	private static function catalogue( array $addons, array $args ): string {
 		$labels   = self::labels( (array) ( $args['labels'] ?? [] ) );

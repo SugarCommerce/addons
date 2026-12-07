@@ -349,6 +349,7 @@ final class Screen {
 	 * @param string $file From the assets folder.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function asset_url( string $file ): string {
 		$path = wp_normalize_path( dirname( __DIR__ ) . '/assets/' . $file );
@@ -380,6 +381,7 @@ final class Screen {
 	 * @param string $file From the assets folder.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function asset_version( string $file ): string {
 		$time = @filemtime( dirname( __DIR__ ) . '/assets/' . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- a missing file is a version, not a warning.
