@@ -15,8 +15,6 @@ namespace SugarCommerce\Addons\Traits\Renderer;
 use SugarCommerce\Addons\Addons;
 
 /**
- * Trait Cards
- *
  * The parts of the screen: the header, the featured add-on, and each card with its status, action and features.
  *
  * @since 1.0.0

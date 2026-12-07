@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Addons\Traits\Renderer;
 
 /**
- * Trait Colours
- *
  * Each card's colour from the palette, steady from one visit to the next, and the brand's colours as CSS properties.
  *
  * Every colour is a hex colour by the time it reaches the page:

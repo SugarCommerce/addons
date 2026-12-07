@@ -15,8 +15,6 @@ namespace SugarCommerce\Addons\Traits\Renderer;
 use SugarCommerce\Addons\Addons;
 
 /**
- * Trait Icons
- *
  * A card's icon: a picture by URL, one of the screen's own, a dashicon, or one a consumer draws by `set:name`.
  *
  * @since 1.0.0
