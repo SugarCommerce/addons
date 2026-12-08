@@ -81,7 +81,7 @@ no name, or an unknown status.
 A picture is on this site when its host is the site's or the content directory's (sugarcommerce/support's `Site::is_own_url()`: case and a leading `www.` aside); any other is left out, so the screen asks no other server for anything.
 | `status` | `available` (default) or `coming_soon`; `installed` and `active` are worked out, or can be given. |
 | `shown_status` | A status of your own for its badge, in place of the one worked out: `expired` for a licence that ran out. Its words are the screen's `statuses[ shown_status ]`, and the `badge` callable is given it; the button still follows the real status. |
-| `plugin` | Its plugin file, `folder/file.php`, to tell whether it is installed or active. |
+| `plugin` | Its plugin file, `{folder}/{file}.php`, to tell whether it is installed or active. |
 | `is_active` | A callable that says whether it is running, for an add-on that is not a plugin. |
 | `category` | The pill it is filtered under. |
 | `url` | Where to learn more or buy it; opens in a new tab. |
