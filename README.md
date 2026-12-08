@@ -160,7 +160,7 @@ default), a `data:image/svg+xml` URI or a URL.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * `sugarcommerce/support`, for whether a picture is on this site
 
 ## License
