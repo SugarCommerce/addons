@@ -147,6 +147,27 @@ final class RendererTest extends TestCase {
 	}
 
 	/**
+	 * The script lower-cases what is typed, accents and all; what it looks in is lower-cased the same.
+	 */
+	public function test_a_card_is_found_by_a_word_with_an_accent(): void {
+		Addons::register(
+			'shop',
+			'editor',
+			[
+				'name'     => 'Éditeur',
+				'status'   => 'coming_soon',
+				'category' => 'Übersicht',
+			]
+		);
+
+		$html = Renderer::render( Addons::all( 'shop' ) );
+
+		$this->assertSame( 1, preg_match( '/data-search="([^"]*)"/', $html, $found ) );
+		$this->assertStringContainsString( 'éditeur', $found[1] );
+		$this->assertStringContainsString( 'übersicht', $found[1] );
+	}
+
+	/**
 	 * Every word is the caller's to give, and statuses can be given one at a time.
 	 */
 	public function test_the_words_are_the_callers(): void {

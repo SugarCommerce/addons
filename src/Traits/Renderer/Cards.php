@@ -192,7 +192,7 @@ trait Cards {
 			esc_attr( sanitize_title( $category ) ),
 			// What it is found by, in lower case, so the script compares
 			// like with like.
-			esc_attr( strtolower( wp_strip_all_tags( $name . ' ' . $about . ' ' . $category . ' ' . implode( ' ', self::features( $addon ) ) ) ) ),
+			esc_attr( self::lower( wp_strip_all_tags( $name . ' ' . $about . ' ' . $category . ' ' . implode( ' ', self::features( $addon ) ) ) ) ),
 			$top,
 			$tile,
 			self::status( $status, $labels, $badge, (string) ( $addon['shown_status'] ?? '' ) ),
@@ -304,5 +304,18 @@ trait Cards {
 	 */
 	private static function features( array $addon ): array {
 		return array_values( array_filter( array_map( 'strval', (array) ( $addon['features'] ?? [] ) ) ) );
+	}
+
+	/**
+	 * Text in lower case, accented letters too, as the script lower-cases
+	 * what is typed. WordPress has no stand-in where mbstring is missing.
+	 *
+	 * @param string $text The text.
+	 *
+	 * @return string
+	 * @since 1.0.0
+	 */
+	private static function lower( string $text ): string {
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
 	}
 }
