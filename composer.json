@@ -3,7 +3,7 @@
   "description": "An Add-ons screen for WordPress plugins, with no outside requests.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/addons",
+  "homepage": "https://github.com/SugarCommerce/addons",
   "authors": [
     {
       "name": "David Sherlock",
@@ -66,7 +66,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/addons/issues",
-    "source": "https://github.com/sugarcommerce/addons"
+    "issues": "https://github.com/SugarCommerce/addons/issues",
+    "source": "https://github.com/SugarCommerce/addons"
   }
 }
