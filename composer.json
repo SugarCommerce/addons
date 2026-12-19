@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/addons",
-  "description": "An Add-ons screen for a plugin: the extras it has, whether this site already has each one, filtered and searched in the browser, without a single request to another server.",
+  "description": "An Add-ons screen for WordPress plugins, with no outside requests.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/addons",
